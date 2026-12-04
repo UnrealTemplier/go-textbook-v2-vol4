@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="460" viewBox="0 0 1040 460">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e2e8f0" stroke-width="0.7"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#c2410c"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #fcfaf5; }
+    .frame { fill: none; stroke: #1e293b; stroke-width: 2; }
+    .box { fill: #ffffff; stroke: #1e293b; stroke-width: 1.8; }
+    .box-accent { fill: #f0f9ff; stroke: #0369a1; stroke-width: 2; }
+    .box-warm { fill: #fff7ed; stroke: #c2410c; stroke-width: 2; }
+    .box-dark { fill: #f1f5f9; stroke: #334155; stroke-width: 1.8; }
+    .line { fill: none; stroke: #1e293b; stroke-width: 2; }
+    .line-blue { fill: none; stroke: #0369a1; stroke-width: 2.2; }
+    .line-orange { fill: none; stroke: #c2410c; stroke-width: 2.2; }
+    .line-dash { fill: none; stroke: #64748b; stroke-width: 1.6; stroke-dasharray: 6 4; }
+    .h1 { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 17px; font-weight: 700; fill: #0f172a; }
+    .sub { font-family: "Inter", "IBM Plex Sans", sans-serif; font-size: 12.5px; fill: #334155; }
+    .mono { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13px; fill: #0f172a; }
+    .mono-sm { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 11.5px; fill: #334155; }
+    .mono-bold { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+    .mono-blue { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #0369a1; }
+    .mono-orange { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #c2410c; }
+    .label { font-family: "Inter", "IBM Plex Sans", sans-serif; font-size: 12px; fill: #475569; }
+  </style>
+  <rect width="1040" height="460" class="bg"/>
+  <rect x="16" y="16" width="1008" height="428" fill="url(#grid)"/>
+  <rect x="16" y="16" width="1008" height="428" class="frame"/>
+  <rect x="16" y="16" width="1008" height="58" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+  <rect x="16" y="16" width="8" height="58" fill="#0369a1"/>
+  <text x="38" y="42" class="h1">ВЗАИМНЫЙ TLS (MTLS) И ПРОВЕРКА SPIFFE URI В SAN</text>
+  <text x="38" y="63" class="sub">Почему Subject.CommonName устарел (RFC 6125) и как VerifyPeerCertificate авторизует сервисы</text>
+
+  <rect x="42" y="102" width="290" height="312" rx="6" class="box"/>
+  <text x="187" y="132" text-anchor="middle" class="mono-bold">Клиент (Gateway Pod)</text>
+  <rect x="64" y="156" width="246" height="96" class="box-accent"/>
+  <text x="187" y="182" text-anchor="middle" class="mono-blue">Листовой сертификат X.509</text>
+  <text x="187" y="204" text-anchor="middle" class="mono-sm">SAN URI: spiffe://raftkv.local</text>
+  <text x="187" y="222" text-anchor="middle" class="mono-sm">/ns/prod/sa/gateway</text>
+  <text x="187" y="242" text-anchor="middle" class="label">ExtKeyUsage: ClientAuth</text>
+  <rect x="64" y="272" width="246" height="120" class="box-warm"/>
+  <text x="187" y="298" text-anchor="middle" class="mono-orange">Rogue Pod (dev)</text>
+  <text x="187" y="320" text-anchor="middle" class="mono-sm">.../ns/dev/sa/rogue</text>
+  <text x="187" y="342" text-anchor="middle" class="label">Подписан тем же CA, но</text>
+  <text x="187" y="362" text-anchor="middle" class="label">отклонён на TLS-рукопожатии</text>
+
+  <line x1="332" y1="220" x2="395" y2="220" class="line-blue" marker-end="url(#arrowBlue)"/>
+
+  <rect x="400" y="102" width="598" height="312" rx="6" class="box-accent"/>
+  <text x="699" y="132" text-anchor="middle" class="mono-blue">Сервер RaftKV (step05.ServerTLSConfig)</text>
+  <rect x="425" y="154" width="548" height="72" class="box"/>
+  <text x="699" y="180" text-anchor="middle" class="mono-bold">1. ClientAuth: tls.RequireAndVerifyClientCert (ClientCAs)</text>
+  <text x="699" y="202" text-anchor="middle" class="label">Криптографически проверяет подпись CA и срок действия до запуска VerifyPeerCertificate</text>
+
+  <rect x="425" y="242" width="548" height="78" class="box"/>
+  <text x="699" y="268" text-anchor="middle" class="mono-bold">2. ExtractSPIFFEID(verifiedChains[0][0]) → cert.URIs</text>
+  <text x="699" y="290" text-anchor="middle" class="label">Читаем SAN URIs, а НЕ Subject.CommonName (отключён с Go 1.15 / RFC 6125)</text>
+
+  <rect x="425" y="334" width="548" height="62" class="box-dark"/>
+  <text x="699" y="360" text-anchor="middle" class="mono-blue">3. slices.Contains(allowedSPIFFE, id) → OK или ErrForbidden</text>
+  <text x="699" y="380" text-anchor="middle" class="label">Переиспользуйте http.Transport Keep-Alive, чтобы не платить за 2 цепочки на каждый RPC</text>
+
+</svg>

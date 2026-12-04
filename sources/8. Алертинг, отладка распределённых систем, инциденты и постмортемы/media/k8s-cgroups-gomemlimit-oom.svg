@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="460" viewBox="0 0 1040 460">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e2e8f0" stroke-width="0.7"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#c2410c"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #fcfaf5; }
+    .frame { fill: none; stroke: #1e293b; stroke-width: 2; }
+    .box { fill: #ffffff; stroke: #1e293b; stroke-width: 1.8; }
+    .box-accent { fill: #f0f9ff; stroke: #0369a1; stroke-width: 2; }
+    .box-warm { fill: #fff7ed; stroke: #c2410c; stroke-width: 2; }
+    .box-dark { fill: #f1f5f9; stroke: #334155; stroke-width: 1.8; }
+    .line { fill: none; stroke: #1e293b; stroke-width: 2; }
+    .line-blue { fill: none; stroke: #0369a1; stroke-width: 2.2; }
+    .line-orange { fill: none; stroke: #c2410c; stroke-width: 2.2; }
+    .line-dash { fill: none; stroke: #64748b; stroke-width: 1.6; stroke-dasharray: 6 4; }
+    .h1 { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 17px; font-weight: 700; fill: #0f172a; }
+    .sub { font-family: "Inter", "IBM Plex Sans", sans-serif; font-size: 12.5px; fill: #334155; }
+    .mono { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13px; fill: #0f172a; }
+    .mono-sm { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 11.5px; fill: #334155; }
+    .mono-bold { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+    .mono-blue { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #0369a1; }
+    .mono-orange { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #c2410c; }
+    .label { font-family: "Inter", "IBM Plex Sans", sans-serif; font-size: 12px; fill: #475569; }
+  </style>
+  <rect width="1040" height="460" class="bg"/>
+  <rect x="16" y="16" width="1008" height="428" fill="url(#grid)"/>
+  <rect x="16" y="16" width="1008" height="428" class="frame"/>
+  <rect x="16" y="16" width="1008" height="58" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+  <rect x="16" y="16" width="8" height="58" fill="#0369a1"/>
+  <text x="38" y="42" class="h1">ПАМЯТЬ GO В КОНТЕЙНЕРЕ: ПОЧЕМУ БЕЗ GOMEMLIMIT ПРИХОДИТ OOMKILLER</text>
+  <text x="38" y="63" class="sub">Go 1.24 не считывает memory.max из cgroups автоматически — нужно задать GOMEMLIMIT или automemlimit</text>
+
+  <rect x="42" y="98" width="465" height="320" rx="6" class="box-warm"/>
+  <text x="274" y="128" text-anchor="middle" class="mono-orange">Только GOGC=100 (без GOMEMLIMIT)</text>
+  <line x1="75" y1="325" x2="475" y2="325" class="line"/>
+  <line x1="75" y1="165" x2="75" y2="325" class="line"/>
+  <line x1="75" y1="210" x2="475" y2="210" class="line-orange"/>
+  <text x="360" y="202" class="mono-orange">cgroup memory.max = 512 MiB</text>
+  <polyline points="80,295 160,255 240,240 310,185" class="line-orange"/>
+  <circle cx="310" cy="185" r="7" fill="#c2410c"/>
+  <text x="325" y="182" class="mono-orange">SIGKILL (Exit 137)</text>
+  <text x="274" y="356" text-anchor="middle" class="label">Живая куча 300 MiB → цель GC = 600 MiB &gt; 512 MiB</text>
+  <text x="274" y="378" class="label">Go 1.24 НЕ читает cgroup memory.max сам!</text>
+
+  <rect x="532" y="98" width="466" height="320" rx="6" class="box-accent"/>
+  <text x="765" y="128" text-anchor="middle" class="mono-blue">Явный GOMEMLIMIT=420MiB / automemlimit</text>
+  <line x1="565" y1="325" x2="965" y2="325" class="line"/>
+  <line x1="565" y1="165" x2="565" y2="325" class="line"/>
+  <line x1="565" y1="210" x2="965" y2="210" class="line-orange"/>
+  <line x1="565" y1="240" x2="965" y2="240" class="line-blue"/>
+  <text x="840" y="232" class="mono-blue">GOMEMLIMIT = 420 MiB</text>
+  <polyline points="570,295 650,255 720,248 800,245 890,246 955,244" class="line-blue"/>
+  <text x="765" y="356" text-anchor="middle" class="label">GC учащается у мягкой границы 420 MiB</text>
+  <text x="765" y="378" text-anchor="middle" class="label">Против CFS CPU Throttling — GOMAXPROCS/automaxprocs</text>
+
+</svg>

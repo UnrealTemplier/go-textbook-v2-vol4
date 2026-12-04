@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="460" viewBox="0 0 1040 460">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e2e8f0" stroke-width="0.7"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#c2410c"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #fcfaf5; }
+    .frame { fill: none; stroke: #1e293b; stroke-width: 2; }
+    .box { fill: #ffffff; stroke: #1e293b; stroke-width: 1.8; }
+    .box-accent { fill: #f0f9ff; stroke: #0369a1; stroke-width: 2; }
+    .box-warm { fill: #fff7ed; stroke: #c2410c; stroke-width: 2; }
+    .box-dark { fill: #f1f5f9; stroke: #334155; stroke-width: 1.8; }
+    .line { fill: none; stroke: #1e293b; stroke-width: 2; }
+    .line-blue { fill: none; stroke: #0369a1; stroke-width: 2.2; }
+    .line-orange { fill: none; stroke: #c2410c; stroke-width: 2.2; }
+    .line-dash { fill: none; stroke: #64748b; stroke-width: 1.6; stroke-dasharray: 6 4; }
+    .h1 { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 17px; font-weight: 700; fill: #0f172a; }
+    .sub { font-family: "Inter", "IBM Plex Sans", sans-serif; font-size: 12.5px; fill: #334155; }
+    .mono { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13px; fill: #0f172a; }
+    .mono-sm { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 11.5px; fill: #334155; }
+    .mono-bold { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+    .mono-blue { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #0369a1; }
+    .mono-orange { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #c2410c; }
+    .label { font-family: "Inter", "IBM Plex Sans", sans-serif; font-size: 12px; fill: #475569; }
+  </style>
+  <rect width="1040" height="460" class="bg"/>
+  <rect x="16" y="16" width="1008" height="428" fill="url(#grid)"/>
+  <rect x="16" y="16" width="1008" height="428" class="frame"/>
+  <rect x="16" y="16" width="1008" height="58" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+  <rect x="16" y="16" width="8" height="58" fill="#0369a1"/>
+  <text x="38" y="42" class="h1">GRPC В KUBERNETES: ЛОВУШКА L4 CLUSTERIP И CILIUM EBPF CNI</text>
+  <text x="38" y="63" class="sub">Почему HTTP/2 по одному TCP-соединению бьёт в 1 под и как это лечат Headless / L7 Proxy / Cilium (Blind Spots)</text>
+
+  <rect x="42" y="98" width="465" height="320" rx="6" class="box-warm"/>
+  <text x="274" y="128" text-anchor="middle" class="mono-orange">L4 ClusterIP (kube-proxy iptables/IPVS)</text>
+  <rect x="66" y="156" width="140" height="72" class="box"/><text x="136" y="186" text-anchor="middle" class="mono-bold">gRPC Client</text><text x="136" y="206" text-anchor="middle" class="label">1 HTTP/2 TCP</text>
+  <line x1="206" y1="192" x2="290" y2="192" class="line-orange" marker-end="url(#arrowOrange)"/>
+  <rect x="295" y="156" width="185" height="58" class="box-warm"/><text x="387" y="182" text-anchor="middle" class="mono-orange">Pod 0: 100% RPS</text><text x="387" y="200" text-anchor="middle" class="label">Все RPC в 1 сокете</text>
+  <rect x="295" y="226" width="185" height="52" class="box-dark"/><text x="387" y="256" text-anchor="middle" class="mono-sm">Pod 1: 0% RPS</text>
+  <rect x="295" y="290" width="185" height="52" class="box-dark"/><text x="387" y="320" text-anchor="middle" class="mono-sm">Pod 2: 0% RPS</text>
+  <text x="274" y="382" text-anchor="middle" class="label">L4 видит лишь момент TCP SYN, но не отдельные RPC-стримы</text>
+
+  <rect x="532" y="98" width="466" height="320" rx="6" class="box-accent"/>
+  <text x="765" y="128" text-anchor="middle" class="mono-blue">Решения: Headless L7 + Cilium eBPF</text>
+  <rect x="556" y="152" width="418" height="72" class="box"/>
+  <text x="765" y="178" text-anchor="middle" class="mono-blue">1. Headless Service (clusterIP: None)</text>
+  <text x="765" y="200" text-anchor="middle" class="label">DNS отдаёт IP всех подов → grpc.NewClient round_robin</text>
+  <rect x="556" y="238" width="418" height="72" class="box"/>
+  <text x="765" y="264" text-anchor="middle" class="mono-bold">2. L7-прокси (Gateway API / Envoy / Mesh)</text>
+  <text x="765" y="286" text-anchor="middle" class="label">Разбирает каждый gRPC-фрейм и распределяет по подам</text>
+  <rect x="556" y="324" width="418" height="72" class="box-dark"/>
+  <text x="765" y="350" text-anchor="middle" class="mono-blue">3. Cilium eBPF CNI вместо O(N) iptables</text>
+  <text x="765" y="372" text-anchor="middle" class="label">BPF Maps + sockops в обход conntrack на узле</text>
+
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="460" viewBox="0 0 1040 460">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e2e8f0" stroke-width="0.7"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#c2410c"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #fcfaf5; }
+    .frame { fill: none; stroke: #1e293b; stroke-width: 2; }
+    .box { fill: #ffffff; stroke: #1e293b; stroke-width: 1.8; }
+    .box-accent { fill: #f0f9ff; stroke: #0369a1; stroke-width: 2; }
+    .box-warm { fill: #fff7ed; stroke: #c2410c; stroke-width: 2; }
+    .box-dark { fill: #f1f5f9; stroke: #334155; stroke-width: 1.8; }
+    .line { fill: none; stroke: #1e293b; stroke-width: 2; }
+    .line-blue { fill: none; stroke: #0369a1; stroke-width: 2.2; }
+    .line-orange { fill: none; stroke: #c2410c; stroke-width: 2.2; }
+    .line-dash { fill: none; stroke: #64748b; stroke-width: 1.6; stroke-dasharray: 6 4; }
+    .h1 { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 17px; font-weight: 700; fill: #0f172a; }
+    .sub { font-family: "Inter", "IBM Plex Sans", sans-serif; font-size: 12.5px; fill: #334155; }
+    .mono { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13px; fill: #0f172a; }
+    .mono-sm { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 11.5px; fill: #334155; }
+    .mono-bold { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+    .mono-blue { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #0369a1; }
+    .mono-orange { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #c2410c; }
+    .label { font-family: "Inter", "IBM Plex Sans", sans-serif; font-size: 12px; fill: #475569; }
+  </style>
+  <rect width="1040" height="460" class="bg"/>
+  <rect x="16" y="16" width="1008" height="428" fill="url(#grid)"/>
+  <rect x="16" y="16" width="1008" height="428" class="frame"/>
+  <rect x="16" y="16" width="1008" height="58" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+  <rect x="16" y="16" width="8" height="58" fill="#0369a1"/>
+  <text x="38" y="42" class="h1">РОТАЦИЯ REFRESH-ТОКЕНОВ В РАСПРЕДЕЛЁННОЙ СРЕДЕ (REDIS LUA)</text>
+  <text x="38" y="63" class="sub">Почему локальный singleflight ломается за балансировщиком K8s и как grace-окно защищает параллельные вкладки</text>
+
+  <rect x="42" y="98" width="290" height="320" rx="6" class="box"/>
+  <text x="187" y="128" text-anchor="middle" class="mono-bold">Параллельные запросы</text>
+  <rect x="64" y="152" width="246" height="62" class="box-accent"/><text x="187" y="178" text-anchor="middle" class="mono-blue">Pod 1 ← Вкладка A (RT_v1)</text><text x="187" y="198" text-anchor="middle" class="label">Приходит первой</text>
+  <rect x="64" y="230" width="246" height="62" class="box-dark"/><text x="187" y="256" text-anchor="middle" class="mono-bold">Pod 2 ← Вкладка B (RT_v1)</text><text x="187" y="276" text-anchor="middle" class="label">Через 20 мс (в grace 3s)</text>
+  <rect x="64" y="308" width="246" height="86" class="box-warm"/><text x="187" y="334" text-anchor="middle" class="mono-orange">Атакующий (RT_v1)</text><text x="187" y="356" text-anchor="middle" class="label">Через 5 минут (после grace)</text><text x="187" y="376" text-anchor="middle" class="label">Повтор использованного токена</text>
+
+  <line x1="332" y1="183" x2="395" y2="183" class="line-blue" marker-end="url(#arrowBlue)"/>
+  <line x1="332" y1="261" x2="395" y2="261" class="line" marker-end="url(#arrow)"/>
+  <line x1="332" y1="351" x2="395" y2="351" class="line-orange" marker-end="url(#arrowOrange)"/>
+
+  <rect x="400" y="98" width="598" height="320" rx="6" class="box-accent"/>
+  <text x="699" y="128" text-anchor="middle" class="mono-blue">Атомарный Redis Lua (sha256(token) + family_id)</text>
+  <rect x="425" y="148" width="548" height="68" class="box"/>
+  <text x="699" y="174" text-anchor="middle" class="mono-bold">status == "active" → переводим в "rotated"</text>
+  <text x="699" y="196" text-anchor="middle" class="label">Выдаём RT_v2, кладём кэш пары в rt_grace (TTL 3s) → возврат OK</text>
+
+  <rect x="425" y="230" width="548" height="68" class="box-dark"/>
+  <text x="699" y="256" text-anchor="middle" class="mono-bold">status == "rotated" И rt_grace жив → возврат GRACE</text>
+  <text x="699" y="278" text-anchor="middle" class="label">Вкладка B получает ту же пару (AT_v2, RT_v2) без срыва сессии</text>
+
+  <rect x="425" y="312" width="548" height="84" class="box-warm"/>
+  <text x="699" y="338" text-anchor="middle" class="mono-orange">status == "rotated" И rt_grace истёк → REVOKED!</text>
+  <text x="699" y="360" text-anchor="middle" class="label">DEL всех ключей из SET rt_family:{id} — компрометированная</text>
+  <text x="699" y="380" text-anchor="middle" class="label">цепочка уничтожается мгновенно (для всех реплик подов сразу)</text>
+
+</svg>

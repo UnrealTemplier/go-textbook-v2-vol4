@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="460" viewBox="0 0 1040 460">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e2e8f0" stroke-width="0.7"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#c2410c"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #fcfaf5; }
+    .frame { fill: none; stroke: #1e293b; stroke-width: 2; }
+    .box { fill: #ffffff; stroke: #1e293b; stroke-width: 1.8; }
+    .box-accent { fill: #f0f9ff; stroke: #0369a1; stroke-width: 2; }
+    .box-warm { fill: #fff7ed; stroke: #c2410c; stroke-width: 2; }
+    .box-dark { fill: #f1f5f9; stroke: #334155; stroke-width: 1.8; }
+    .line { fill: none; stroke: #1e293b; stroke-width: 2; }
+    .line-blue { fill: none; stroke: #0369a1; stroke-width: 2.2; }
+    .line-orange { fill: none; stroke: #c2410c; stroke-width: 2.2; }
+    .line-dash { fill: none; stroke: #64748b; stroke-width: 1.6; stroke-dasharray: 6 4; }
+    .h1 { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 17px; font-weight: 700; fill: #0f172a; }
+    .sub { font-family: "Inter", "IBM Plex Sans", sans-serif; font-size: 12.5px; fill: #334155; }
+    .mono { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13px; fill: #0f172a; }
+    .mono-sm { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 11.5px; fill: #334155; }
+    .mono-bold { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+    .mono-blue { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #0369a1; }
+    .mono-orange { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #c2410c; }
+    .label { font-family: "Inter", "IBM Plex Sans", sans-serif; font-size: 12px; fill: #475569; }
+  </style>
+  <rect width="1040" height="460" class="bg"/>
+  <rect x="16" y="16" width="1008" height="428" fill="url(#grid)"/>
+  <rect x="16" y="16" width="1008" height="428" class="frame"/>
+  <rect x="16" y="16" width="1008" height="58" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+  <rect x="16" y="16" width="8" height="58" fill="#0369a1"/>
+  <text x="38" y="42" class="h1">LINEARIZABLE READINDEX И КОМПАКТИЗАЦИЯ СНАПШОТОВ RAFT</text>
+  <text x="38" y="63" class="sub">Чтение без записи в журнал + защита диска от бесконечного роста WAL (Blind Spot #5)</text>
+
+  <rect x="42" y="98" width="465" height="320" rx="6" class="box-accent"/>
+  <text x="274" y="128" text-anchor="middle" class="mono-blue">ReadIndex (Линейное чтение без WAL)</text>
+  <rect x="68" y="150" width="412" height="54" class="box"/>
+  <text x="274" y="174" text-anchor="middle" class="mono-bold">1. Лидер фиксирует readIdx = commitIndex</text>
+  <text x="274" y="194" text-anchor="middle" class="label">Не пишет NOP в диск — экономит IOPS</text>
+  <rect x="68" y="220" width="412" height="68" class="box"/>
+  <text x="274" y="246" text-anchor="middle" class="mono-bold">2. Рассылка Heartbeat (AppendEntries)</text>
+  <text x="274" y="266" text-anchor="middle" class="label">Изолированный старый лидер не наберёт</text>
+  <text x="274" y="280" text-anchor="middle" class="label">кворум и вернёт ErrStaleRead (никаких Stale Read)</text>
+  <rect x="68" y="304" width="412" height="90" class="box-dark"/>
+  <text x="274" y="332" text-anchor="middle" class="mono-blue">3. Ждём lastApplied &gt;= readIdx → LocalGet</text>
+  <text x="274" y="356" text-anchor="middle" class="label">Безопасно даже при сильном дрейфе часов</text>
+  <text x="274" y="376" text-anchor="middle" class="label">(в отличие от хрупкого Lease Read)</text>
+
+  <rect x="532" y="98" width="466" height="320" rx="6" class="box"/>
+  <text x="765" y="128" text-anchor="middle" class="mono-bold">Log Compaction &amp; InstallSnapshot</text>
+  <rect x="558" y="150" width="414" height="72" class="box-dark"/>
+  <text x="765" y="176" text-anchor="middle" class="mono-bold">CompactSnapshot(uptoIndex=8)</text>
+  <text x="765" y="198" text-anchor="middle" class="label">Снимок kv[1..8] + сброс префикса WAL [1..8]</text>
+  <rect x="558" y="238" width="414" height="68" class="box-warm"/>
+  <text x="765" y="264" text-anchor="middle" class="mono-orange">Новый узел: nextIndex (1) &lt;= snapshotIndex (8)</text>
+  <text x="765" y="284" text-anchor="middle" class="label">Обычный AppendEntries невозможен — записей нет</text>
+  <rect x="558" y="322" width="414" height="72" class="box-accent"/>
+  <text x="765" y="348" text-anchor="middle" class="mono-blue">InstallSnapshot RPC → хвост [9..10]</text>
+  <text x="765" y="370" text-anchor="middle" class="label">Передаём срез JSON/чанками и досылаем хвост</text>
+
+</svg>

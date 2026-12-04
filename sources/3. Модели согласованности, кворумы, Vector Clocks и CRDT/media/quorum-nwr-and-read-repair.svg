@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="460" viewBox="0 0 1040 460">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e2e8f0" stroke-width="0.7"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#c2410c"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #fcfaf5; }
+    .frame { fill: none; stroke: #1e293b; stroke-width: 2; }
+    .box { fill: #ffffff; stroke: #1e293b; stroke-width: 1.8; }
+    .box-accent { fill: #f0f9ff; stroke: #0369a1; stroke-width: 2; }
+    .box-warm { fill: #fff7ed; stroke: #c2410c; stroke-width: 2; }
+    .box-dark { fill: #f1f5f9; stroke: #334155; stroke-width: 1.8; }
+    .line { fill: none; stroke: #1e293b; stroke-width: 2; }
+    .line-blue { fill: none; stroke: #0369a1; stroke-width: 2.2; }
+    .line-orange { fill: none; stroke: #c2410c; stroke-width: 2.2; }
+    .line-dash { fill: none; stroke: #64748b; stroke-width: 1.6; stroke-dasharray: 6 4; }
+    .h1 { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 17px; font-weight: 700; fill: #0f172a; }
+    .sub { font-family: "Inter", "IBM Plex Sans", sans-serif; font-size: 12.5px; fill: #334155; }
+    .mono { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13px; fill: #0f172a; }
+    .mono-sm { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 11.5px; fill: #334155; }
+    .mono-bold { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+    .mono-blue { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #0369a1; }
+    .mono-orange { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #c2410c; }
+    .label { font-family: "Inter", "IBM Plex Sans", sans-serif; font-size: 12px; fill: #475569; }
+  </style>
+  <rect width="1040" height="460" class="bg"/>
+  <rect x="16" y="16" width="1008" height="428" fill="url(#grid)"/>
+  <rect x="16" y="16" width="1008" height="428" class="frame"/>
+  <rect x="16" y="16" width="1008" height="58" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+  <rect x="16" y="16" width="8" height="58" fill="#0369a1"/>
+  <text x="38" y="42" class="h1">КВОРУМНАЯ ЗАПИСЬ И ДВУХПРОХОДНЫЙ READ REPAIR</text>
+  <text x="38" y="63" class="sub">Почему нельзя отменять запись на оставшиеся N-W узлы и почему инкрементальный ремонт пропускает равные метки</text>
+
+  <rect x="42" y="98" width="465" height="320" rx="6" class="box-accent"/>
+  <text x="274" y="128" text-anchor="middle" class="mono-blue">Quorum Write (N=3, W=2)</text>
+  <rect x="68" y="150" width="412" height="58" class="box"/>
+  <text x="274" y="176" text-anchor="middle" class="mono-bold">QuorumSize(len(replicas) + 1)</text>
+  <text x="274" y="196" text-anchor="middle" class="label">Для N=2: 2/2+1 = 2 (ошибка len(replicas)/2+1 даёт 1!)</text>
+  <rect x="68" y="224" width="412" height="72" class="box"/>
+  <text x="274" y="250" text-anchor="middle" class="mono-bold">bgCtx := context.WithoutCancel(ctx)</text>
+  <text x="274" y="270" text-anchor="middle" class="label">Клиенту отвечаем после W=2 подтверждений,</text>
+  <text x="274" y="286" text-anchor="middle" class="label">но N-W реплика НЕ отменяется и доезжает в фоне</text>
+  <rect x="68" y="312" width="412" height="84" class="box-dark"/>
+  <text x="274" y="340" text-anchor="middle" class="mono-bold">Буфер results := make(chan error, N)</text>
+  <text x="274" y="362" text-anchor="middle" class="label">Ни одна горутина фоновой записи не утекает</text>
+
+  <rect x="532" y="98" width="466" height="320" rx="6" class="box-warm"/>
+  <text x="765" y="128" text-anchor="middle" class="mono-orange">Двухпроходный ReadWithRepair</text>
+  <rect x="558" y="150" width="414" height="68" class="box"/>
+  <text x="765" y="176" text-anchor="middle" class="mono-bold">Входы: r1(v=10), r2(v=10), r3(v=20)</text>
+  <text x="765" y="198" text-anchor="middle" class="label">Наивный 1-проходный цикл на r2(10 == 10) забывал r2!</text>
+  <rect x="558" y="234" width="414" height="68" class="box-accent"/>
+  <text x="765" y="260" text-anchor="middle" class="mono-blue">Проход 1: Сбор ответов и поиск maxVersion = 20</text>
+  <text x="765" y="282" text-anchor="middle" class="label">Сравниваем Version (uint64) + tie-breaker UpdatedBy</text>
+  <rect x="558" y="318" width="414" height="78" class="box"/>
+  <text x="765" y="344" text-anchor="middle" class="mono-orange">Проход 2: Ремонт ВСЕХ с val.Version &lt; 20</text>
+  <text x="765" y="366" text-anchor="middle" class="label">И r1, и r2 гарантированно получают версию 20</text>
+
+</svg>

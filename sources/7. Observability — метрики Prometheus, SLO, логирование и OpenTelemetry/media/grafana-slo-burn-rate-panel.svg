@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="460" viewBox="0 0 1040 460">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e2e8f0" stroke-width="0.7"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#c2410c"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #fcfaf5; }
+    .frame { fill: none; stroke: #1e293b; stroke-width: 2; }
+    .box { fill: #ffffff; stroke: #1e293b; stroke-width: 1.8; }
+    .box-accent { fill: #f0f9ff; stroke: #0369a1; stroke-width: 2; }
+    .box-warm { fill: #fff7ed; stroke: #c2410c; stroke-width: 2; }
+    .box-dark { fill: #f1f5f9; stroke: #334155; stroke-width: 1.8; }
+    .line { fill: none; stroke: #1e293b; stroke-width: 2; }
+    .line-blue { fill: none; stroke: #0369a1; stroke-width: 2.2; }
+    .line-orange { fill: none; stroke: #c2410c; stroke-width: 2.2; }
+    .line-dash { fill: none; stroke: #64748b; stroke-width: 1.6; stroke-dasharray: 6 4; }
+    .h1 { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 17px; font-weight: 700; fill: #0f172a; }
+    .sub { font-family: "Inter", "IBM Plex Sans", sans-serif; font-size: 12.5px; fill: #334155; }
+    .mono { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13px; fill: #0f172a; }
+    .mono-sm { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 11.5px; fill: #334155; }
+    .mono-bold { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+    .mono-blue { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #0369a1; }
+    .mono-orange { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #c2410c; }
+    .label { font-family: "Inter", "IBM Plex Sans", sans-serif; font-size: 12px; fill: #475569; }
+  </style>
+  <rect width="1040" height="460" class="bg"/>
+  <rect x="16" y="16" width="1008" height="428" fill="url(#grid)"/>
+  <rect x="16" y="16" width="1008" height="428" class="frame"/>
+  <rect x="16" y="16" width="1008" height="58" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+  <rect x="16" y="16" width="8" height="58" fill="#0369a1"/>
+  <text x="38" y="42" class="h1">ДАШБОРД GRAFANA: ERROR BUDGET И BURN RATE 14.4 (2% ЗА ЧАС)</text>
+  <text x="38" y="63" class="sub">Точная математика Google SRE Workbook: 30-дневный SLO 99.9% (720 ч) и Multi-window Burn Rate</text>
+
+  <rect x="42" y="98" width="956" height="320" rx="6" class="box"/>
+  <rect x="60" y="116" width="290" height="82" rx="4" class="box-accent"/>
+  <text x="205" y="142" text-anchor="middle" class="label">SLI Availability (30d Target 99.9%)</text>
+  <text x="205" y="176" text-anchor="middle" class="mono-blue">99.92% (Budget: 0.1% = 43.2m)</text>
+
+  <rect x="372" y="116" width="305" height="82" rx="4" class="box-warm"/>
+  <text x="524" y="142" text-anchor="middle" class="label">Текущий Burn Rate (5m &amp; 1h)</text>
+  <text x="524" y="176" text-anchor="middle" class="mono-orange">14.4x → 2.0% / час (сгорит за 50 ч)</text>
+
+  <rect x="698" y="116" width="280" height="82" rx="4" class="box-dark"/>
+  <text x="838" y="142" text-anchor="middle" class="label">Правильный PromQL-селектор</text>
+  <text x="838" y="172" text-anchor="middle" class="mono-sm">status=~"[23].." (без 4xx!)</text>
+
+  <rect x="60" y="214" width="580" height="186" rx="4" class="box-dark"/>
+  <text x="80" y="238" class="mono-bold">График выжигания бюджета (Error Budget Remaining %)</text>
+  <line x1="95" y1="365" x2="610" y2="365" class="line"/>
+  <line x1="95" y1="255" x2="95" y2="365" class="line"/>
+  <polyline points="95,265 230,270 330,274 420,310 510,348 600,362" class="line-orange"/>
+  <line x1="95" y1="295" x2="610" y2="295" class="line-dash"/>
+  <text x="485" y="288" class="mono-sm">Порог 14.4 (2%/ч)</text>
+  <text x="95" y="384" class="mono-sm">0h</text>
+  <text x="330" y="384" class="mono-sm">Инцидент (5m &amp; 1h &gt; 14.4)</text>
+  <text x="575" y="384" class="mono-sm">50h</text>
+
+  <rect x="660" y="214" width="318" height="186" rx="4" class="box"/>
+  <text x="819" y="242" text-anchor="middle" class="mono-bold">Таблица Burn Rate (720h)</text>
+  <text x="678" y="274" class="mono-sm">BR = 1.0  → 0.139%/ч (30 дней)</text>
+  <text x="678" y="302" class="mono-orange">BR = 14.4 → 2.000%/ч (50 ч)</text>
+  <text x="678" y="330" class="mono-sm">BR = 36.0 → 5.000%/ч (20 ч)</text>
+  <text x="678" y="362" class="label">Долгие окна (7d/30d) считать</text>
+  <text x="678" y="382" class="label">только через Recording Rules</text>
+
+</svg>

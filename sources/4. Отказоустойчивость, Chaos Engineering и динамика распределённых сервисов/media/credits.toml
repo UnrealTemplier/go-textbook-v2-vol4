@@ -1,0 +1,44 @@
+["cover-module-04-resilience-chaos.svg"]
+# MOD 04: обложка раздела
+caption = "Инженерная карта Модуля 4: эшелонированная защита от каскадных отказов и инъекция сбоев (project/step04/)"
+alt = "Инженерный чертёж Модуля 4: Circuit Breaker, Retry с Full Jitter, Singleflight, Bulkhead, Load Shedding и ChaosTransport"
+author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+source = "book/tools/generate_covers.py"
+invert_dark = true
+
+["dns-keepalive-pinning.svg"]
+# Техническая схема урока
+caption = "Механизм залипания соединений в http.Transport: постоянный TCP-сокет обходит DNS-балансировку при масштабировании подов"
+alt = "Схема залипания HTTP Keep-Alive соединений в Go при добавлении новых подов в Kubernetes"
+author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+source = "book/tools/generate_diagrams.py"
+invert_dark = true
+
+["retry-storm-full-jitter.svg"]
+# Техническая схема урока
+caption = "Сравнение синхронных всплесков ретраев (без джиттера) с равномерным распределением Full Jitter и фильтром IsTransient"
+alt = "График сравнения синхронных повторов Retry Storm и случайного разброса Full Jitter"
+author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+source = "book/tools/generate_diagrams.py"
+invert_dark = true
+
+["circuit-breaker-fsm-halfopen.svg"]
+# Техническая схема урока
+caption = "Конечный автомат Circuit Breaker: быстрый отказ в Open и защита от лавины пробных запросов в Half-Open"
+alt = "Диаграмма состояний Circuit Breaker: Closed, Open и Half-Open с квотой MaxRequests"
+author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+source = "book/tools/generate_diagrams.py"
+invert_dark = true
+
+["singleflight-and-bulkhead.svg"]
+# Техническая схема урока
+caption = "Работа Singleflight[T] и изоляция отсеков Bulkhead: горячий ключ не пробивает базу, а сбой соседа не занимает все горутины"
+alt = "Схема работы Singleflight для защиты кэша и семафора Bulkhead"
+author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+source = "book/tools/generate_diagrams.py"
+invert_dark = true

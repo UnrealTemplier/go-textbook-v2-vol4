@@ -1,0 +1,44 @@
+["cover-module-07-observability-otel.svg"]
+# MOD 07: обложка раздела
+caption = "Инженерная карта Модуля 7: три столпа наблюдаемости, связка метрик с трейсами через Exemplars и OpenTelemetry (project/step07/)"
+alt = "Инженерный чертёж Модуля 7: Prometheus с r.Pattern, точный Burn Rate 14.4, log/slog и OpenTelemetry Tracing"
+author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+source = "book/tools/generate_covers.py"
+invert_dark = true
+
+["prometheus-tsdb-cardinality-explosion.svg"]
+# Техническая схема урока
+caption = "Рост числа временных рядов в памяти TSDB от сырых путей URL и стабилизация кардинальности через r.Pattern"
+alt = "Сравнение взрыва кардинальности TSDB при использовании r.URL.Path и нормализации через r.Pattern"
+author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+source = "book/tools/generate_diagrams.py"
+invert_dark = true
+
+["grafana-slo-burn-rate-panel.svg"]
+# Техническая схема урока
+caption = "Визуализация панели Grafana/SLO: остаток бюджета ошибок, порог Burn Rate 14.4 (2%/час) и корректный SLI без 4xx"
+alt = "Макет панели Grafana с графиками Error Budget и Multi-window Burn Rate 14.4"
+author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+source = "book/tools/generate_diagrams.py"
+invert_dark = true
+
+["slog-pipeline-eager-replaceattr.svg"]
+# Техническая схема урока
+caption = "Корректная обработка уровней, ленивого форматирования через LogValuer/Enabled и редактирования секретов ReplaceAttr"
+alt = "Схема этапов выполнения log/slog от вызова аргументов до ReplaceAttr"
+author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+source = "book/tools/generate_diagrams.py"
+invert_dark = true
+
+["jaeger-otel-waterfall-links.svg"]
+# Техническая схема урока
+caption = "Диаграмма-водопад распределённого трейса OpenTelemetry (SemConv v1.26+) с фиксацией ошибки и асинхронной связью trace.Link"
+alt = "Водопад трейса в стиле Jaeger/Grafana Tempo с дочерними спанами, ошибкой SetStatus и связью trace.Link"
+author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+source = "book/tools/generate_diagrams.py"
+invert_dark = true

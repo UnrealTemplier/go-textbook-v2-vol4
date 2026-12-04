@@ -1,0 +1,44 @@
+["cover-module-06-appsec-perimeter.svg"]
+# MOD 06: обложка раздела
+caption = "Инженерная карта Модуля 6: защитный периметр Go-сервиса от инъекций, SSRF, обхода путей и утечек секретов (project/step06/)"
+alt = "Инженерный чертёж Модуля 6: SSRF DialContext, Go 1.24 os.OpenRoot, Anti-Replay HMAC до nonce, SecretString и Vault"
+author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+source = "book/tools/generate_covers.py"
+invert_dark = true
+
+["ssrf-dialer-normalization.svg"]
+# Техническая схема урока
+caption = "Безопасный outbound HTTP-клиент (project/step06/appsec.go): однократное приведение ip.To4() и фильтрация внутри DialContext"
+alt = "Схема защиты от SSRF с нормализацией IPv4-mapped IPv6 и проверкой IP в DialContext"
+author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+source = "book/tools/generate_diagrams.py"
+invert_dark = true
+
+["os-root-vs-lstat-toctou.svg"]
+# Техническая схема урока
+caption = "Обход проверки os.Lstat через промежуточный симлинк и изоляция на уровне дескрипторов ядра через os.OpenRoot (Go 1.24)"
+alt = "Сравнение уязвимого os.Lstat с защищённой песочницей os.OpenRoot в Go 1.24"
+author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+source = "book/tools/generate_diagrams.py"
+invert_dark = true
+
+["antireplay-hmac-before-nonce.svg"]
+# Техническая схема урока
+caption = "Правильный конвейер AntiReplayMiddleware (project/step06/appsec.go): время → hex.DecodeString + HMAC → резервирование nonce"
+alt = "Конвейер защиты от повторных атак с проверкой HMAC до записи nonce в хранилище"
+author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+source = "book/tools/generate_diagrams.py"
+invert_dark = true
+
+["secrets-mmap-vs-mlock-aliasing.svg"]
+# Техническая схема урока
+caption = "Страничный алиасинг 4 КБ при вызове mlock/munlock в спане аллокатора Go против изолированных страниц mmap и SecretString"
+alt = "Схема страничного алиасинга mlock на куче Go и маскирования секретов через SecretString"
+author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+source = "book/tools/generate_diagrams.py"
+invert_dark = true

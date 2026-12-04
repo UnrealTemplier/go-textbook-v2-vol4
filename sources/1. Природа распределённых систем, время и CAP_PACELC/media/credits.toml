@@ -1,0 +1,44 @@
+["cover-module-01-distributed-time-cap.svg"]
+# MOD 01: обложка раздела
+caption = "Инженерная карта Модуля 1: частичные отказы, дрейф часов, гибридное время HLC и компромисс CAP/PACELC (project/step01/)"
+alt = "Инженерный чертёж Модуля 1: симулятор сети NetSim, гибридные логические часы HLC и модель CAP/PACELC"
+author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+source = "book/tools/generate_covers.py"
+invert_dark = true
+
+["partial-failure-vs-crash.svg"]
+# Техническая схема урока
+caption = "Четыре исхода одного сетевого запроса: таймаут на клиенте одинаков при потере запроса, зависании GC и потере ответа"
+alt = "Схема четырёх сценариев сетевого запроса и неразличимости таймаутов в распределённой системе"
+author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+source = "book/tools/generate_diagrams.py"
+invert_dark = true
+
+["tail-latency-fanout.svg"]
+# Техническая схема урока
+caption = "Рост вероятности задержки при веерных вызовах (fan-out) и сокращение хвоста с помощью отложенного страховочного запроса"
+alt = "Диаграмма усиления хвостовых задержек при веерных запросах и схема Hedged Requests"
+author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+source = "book/tools/generate_diagrams.py"
+invert_dark = true
+
+["hlc-hybrid-clock-layout.svg"]
+# Техническая схема урока
+caption = "Эволюция метки HLC на узле A при получении сообщения с опережающей меткой узла B и локальном откате NTP"
+alt = "Схема работы Hybrid Logical Clock при дрейфе и откате физических часов NTP"
+author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+source = "book/tools/generate_diagrams.py"
+invert_dark = true
+
+["cap-pacelc-decision-matrix.svg"]
+# Техническая схема урока
+caption = "Дерево решений PACELC: выбор между Availability и Consistency при разрыве сети (P) и между Latency и Consistency без разрыва (E)"
+alt = "Дерево решений модели PACELC и классификация распределённых хранилищ"
+author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+source = "book/tools/generate_diagrams.py"
+invert_dark = true

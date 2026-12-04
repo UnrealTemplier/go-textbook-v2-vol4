@@ -1,0 +1,44 @@
+["cover-module-05-crypto-mtls-auth.svg"]
+# MOD 05: обложка раздела
+caption = "Инженерная карта Модуля 5: прикладная криптография Go 1.24, взаимный TLS по SPIFFE SAN и OAuth 2.0 / RBAC (project/step05/)"
+alt = "Инженерный чертёж Модуля 5: TLS 1.3, mTLS со SPIFFE URI SAN, crypto/ecdh, Argon2id PHC, Ed25519 JWT и RBAC/ABAC"
+author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+source = "book/tools/generate_covers.py"
+invert_dark = true
+
+["aead-x25519-gcm-envelope.svg"]
+# Техническая схема урока
+caption = "Схема выработки общего ключа через crypto/ecdh X25519 и формат защищённого пакета AES-256-GCM (project/step05/security.go)"
+alt = "Схема обмена ключами X25519 и шифрования с аутентификацией AES-256-GCM"
+author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+source = "book/tools/generate_diagrams.py"
+invert_dark = true
+
+["tls13-handshake-and-rapid-reset.svg"]
+# Техническая схема урока
+caption = "Рукопожатие TLS 1.3 за 1 RTT и механика DoS-атаки HTTP/2 Rapid Reset с лимитом MaxConcurrentStreams"
+alt = "Схема 1-RTT рукопожатия TLS 1.3 и защиты от атаки HTTP/2 Rapid Reset"
+author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+source = "book/tools/generate_diagrams.py"
+invert_dark = true
+
+["mtls-spiffe-san-verification.svg"]
+# Техническая схема урока
+caption = "Двусторонняя проверка сертификатов mTLS в TLS 1.3 и валидация SPIFFE URI из расширения Subject Alternative Name"
+alt = "Схема проверки mTLS сертификатов через SPIFFE URI SAN в VerifyPeerCertificate"
+author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+source = "book/tools/generate_diagrams.py"
+invert_dark = true
+
+["oauth2-pkce-and-redis-rotation.svg"]
+# Техническая схема урока
+caption = "Атомарная ротация Refresh-токенов в Redis Lua с 3-секундным grace-периодом и отзывом всей семьи при повторном использовании"
+alt = "Схема распределённой ротации Refresh-токенов в Redis Lua с grace-окном и отзывом семьи"
+author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+source = "book/tools/generate_diagrams.py"
+invert_dark = true

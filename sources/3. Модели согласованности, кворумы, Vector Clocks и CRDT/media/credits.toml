@@ -1,0 +1,44 @@
+["cover-module-03-consistency-quorums-crdt.svg"]
+# MOD 03: обложка раздела
+caption = "Инженерная карта Модуля 3: спектр согласованности, кворумная репликация, причинность и бесконфликтные типы CRDT (project/step03/)"
+alt = "Инженерный чертёж Модуля 3: Read-Your-Writes с uint64 LSN, кворум N/W/R, Read Repair и слияние CRDT без дедлоков"
+author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+source = "book/tools/generate_covers.py"
+invert_dark = true
+
+["consistency-spectrum-ryw.svg"]
+# Техническая схема урока
+caption = "Маршрутизация чтений по монотонному uint64 LSN (project/step03/quorum.go): отстающая реплика обходится через Primary"
+alt = "Схема маршрутизатора Read-Your-Writes с сравнением uint64 LSN вместо строкового сравнения"
+author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+source = "book/tools/generate_diagrams.py"
+invert_dark = true
+
+["quorum-nwr-and-read-repair.svg"]
+# Техническая схема урока
+caption = "Корректный цикл Quorum Write (context.WithoutCancel для N-W) и двухпроходный ReadWithRepair в project/step03/quorum.go"
+alt = "Схема кворумной записи без отмены фоновых реплик и двухпроходного Read Repair"
+author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+source = "book/tools/generate_diagrams.py"
+invert_dark = true
+
+["vector-clock-causality-dag.svg"]
+# Техническая схема урока
+caption = "Диаграмма векторных часов на двух узлах и передача снимка Snapshot() по указателю без нарушения go vet copylocks"
+alt = "Схема векторных часов с выявлением конкурентных обновлений и защитой от copylocks"
+author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+source = "book/tools/generate_diagrams.py"
+invert_dark = true
+
+["crdt-gcounter-lattice-merge.svg"]
+# Техническая схема урока
+caption = "Аксиомы полурешётки (ACI) для G-Counter и устранение AB-BA deadlock в методе Merge через StateCopy()"
+alt = "Схема полурешётки G-Counter CRDT и устранения взаимной блокировки AB-BA в Go"
+author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+source = "book/tools/generate_diagrams.py"
+invert_dark = true

@@ -1,0 +1,44 @@
+["cover-module-10-k8s-mesh-raftkv-final.svg"]
+# MOD 10: обложка раздела
+caption = "Инженерная карта Модуля 10: продакшен-оркестрация RaftKV в Kubernetes с Cilium eBPF, Gateway API и PDB (final/, deploy/k8s/)"
+alt = "Инженерный чертёж Модуля 10: Control Plane Kubernetes, Gateway API, Cilium eBPF, StatefulSet RaftKV и финал тома"
+author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+source = "book/tools/generate_covers.py"
+invert_dark = true
+
+["k8s-grpc-l4-vs-l7-cilium.svg"]
+# Техническая схема урока
+caption = "Проблема балансировки gRPC HTTP/2 через L4 ClusterIP и решения через Headless DNS, Gateway API / Envoy и Cilium eBPF"
+alt = "Схема перекоса нагрузки gRPC через L4 ClusterIP против Headless client-side и L7/eBPF балансировки"
+author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+source = "book/tools/generate_diagrams.py"
+invert_dark = true
+
+["k8s-configmap-dotdotdata-swap.svg"]
+# Техническая схема урока
+caption = "Механизм atomic_writer Kubelet: атомарное переключение симлинка ..data и корректная подписка fsnotify на родительский каталог"
+alt = "Схема атомарной подмены каталога ..data в Kubernetes ConfigMap и подписки fsnotify"
+author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+source = "book/tools/generate_diagrams.py"
+invert_dark = true
+
+["k8s-gateway-api-canary-routing.svg"]
+# Техническая схема урока
+caption = "Ролевая модель Gateway API (GatewayClass → Gateway → HTTPRoute) и корректный PromQL Canary через app_build_info + group_left"
+alt = "Схема роутинга Kubernetes Gateway API 90/10 Canary и метрики app_build_info"
+author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+source = "book/tools/generate_diagrams.py"
+invert_dark = true
+
+["raftkv-final-k8s-topology.svg"]
+# Техническая схема урока
+caption = "Финальная схема кластера RaftKV (project/final/ + project/deploy/k8s/): периметр, кворум из 3 подов и контур наблюдаемости"
+alt = "Итоговая архитектура продакшен-кластера RaftKV в Kubernetes"
+author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+source = "book/tools/generate_diagrams.py"
+invert_dark = true
