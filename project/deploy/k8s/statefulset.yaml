@@ -1,0 +1,91 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: raftkv-headless
+  namespace: prod
+spec:
+  clusterIP: None
+  publishNotReadyAddresses: true
+  selector:
+    app: raftkv
+  ports:
+    - name: https
+      port: 8443
+      targetPort: 8443
+    - name: raft
+      port: 9000
+      targetPort: 9000
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: raftkv
+  namespace: prod
+spec:
+  serviceName: raftkv-headless
+  replicas: 3
+  podManagementPolicy: OrderedReady
+  selector:
+    matchLabels:
+      app: raftkv
+  template:
+    metadata:
+      labels:
+        app: raftkv
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        fsGroup: 65532
+      containers:
+        - name: raftkv
+          image: ghcr.io/raftkv/raftkv:v1.0.0
+          ports:
+            - containerPort: 8443
+              name: https
+            - containerPort: 9000
+              name: raft
+          env:
+            - name: GOMEMLIMIT
+              value: "420MiB"
+            - name: GOMAXPROCS
+              value: "2"
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 8443
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8443
+            periodSeconds: 10
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/raftkv
+            - name: cfg
+              mountPath: /etc/raftkv
+              readOnly: true
+      volumes:
+        - name: cfg
+          configMap:
+            name: raftkv-config
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 10Gi

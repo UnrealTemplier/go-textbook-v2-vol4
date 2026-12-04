@@ -1,0 +1,12 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - alerts.yml
+
+scrape_configs:
+  - job_name: raftkv
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["raftkv-0:8443", "raftkv-1:8443", "raftkv-2:8443"]

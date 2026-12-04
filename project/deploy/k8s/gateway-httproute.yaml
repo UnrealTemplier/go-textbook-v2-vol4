@@ -1,0 +1,38 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: raftkv-gateway
+  namespace: prod
+spec:
+  gatewayClassName: cilium
+  listeners:
+    - name: https
+      protocol: HTTPS
+      port: 443
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: raftkv-edge-tls
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: raftkv-route
+  namespace: prod
+spec:
+  parentRefs:
+    - name: raftkv-gateway
+  hostnames:
+    - "kv.raftkv.local"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /kv
+      backendRefs:
+        - name: raftkv-headless
+          port: 8443
+          weight: 90
+        - name: raftkv-canary
+          port: 8443
+          weight: 10

@@ -1,0 +1,40 @@
+groups:
+  - name: raftkv.recording
+    rules:
+      - record: job:http_requests:rate5m
+        expr: sum by (job, status) (rate(http_requests_total[5m]))
+
+      - record: job:http_errors_5xx:ratio5m
+        expr: |
+          sum(rate(http_requests_total{status=~"5.."}[5m]))
+          /
+          sum(rate(http_requests_total[5m]))
+
+      - record: job:http_requests:availability_slo_30d
+        expr: |
+          sum(rate(http_requests_total{status=~"[23].."}[5m]))
+          /
+          sum(rate(http_requests_total[5m]))
+
+  - name: raftkv.alerts
+    rules:
+      # Multi-window Burn Rate: 14.4 = 2% месячного бюджета за 1 час
+      - alert: RaftKVHighErrorBudgetBurn
+        expr: |
+          job:http_errors_5xx:ratio5m > (14.4 * 0.001)
+          and
+          (sum(rate(http_requests_total{status=~"5.."}[1h])) / sum(rate(http_requests_total[1h]))) > (14.4 * 0.001)
+        for: 2m
+        labels:
+          severity: page
+        annotations:
+          summary: "RaftKV burns 2% monthly error budget per hour (Burn Rate 14.4)"
+
+      # Физический предел rate(go_gc_duration_seconds_sum[5m]) — 1.0 с/с; порог > 0.05 = >5% времени в STW
+      - alert: RaftKVGCPauseHigh
+        expr: rate(go_gc_duration_seconds_sum[5m]) > 0.05
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Go runtime spends >5% wall-clock time in GC STW pauses"

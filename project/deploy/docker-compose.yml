@@ -1,0 +1,18 @@
+services:
+  raftkv:
+    build:
+      context: ..
+      dockerfile: deploy/docker/Dockerfile
+      target: runtime
+    environment:
+      RAFTKV_ADDR: ":8443"
+      GOMEMLIMIT: "256MiB"
+    ports:
+      - "8443:8443"
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    volumes:
+      - ./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./observability/alerts.yml:/etc/prometheus/alerts.yml:ro
+    ports:
+      - "9090:9090"
