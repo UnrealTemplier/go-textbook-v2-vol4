@@ -2,43 +2,38 @@
 # MOD 02: обложка раздела
 caption = "Инженерная карта Модуля 2: конечный автомат Raft с Pre-Vote, компактизацией журнала и fencing tokens (project/step02/)"
 alt = "Инженерный чертёж Модуля 2: состояния узла Raft, Pre-Vote, репликация журнала, ReadIndex и снапшоты"
-author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
 license = "own"
-source = "book/tools/generate_covers.py"
 invert_dark = true
 
 ["raft-election-and-prevote.svg"]
 # Техническая схема урока
 caption = "Механизм Pre-Vote в Raft: изолированный узел n3 сначала проверяет достижимость кворума, не увеличивая свой currentTerm"
 alt = "Сравнение выборов Raft с протоколом Pre-Vote и без него при изоляции одного узла"
-author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
 license = "own"
-source = "book/tools/generate_diagrams.py"
 invert_dark = true
 
 ["raft-log-replication-figure8.svg"]
 # Техническая схема урока
 caption = "Правило Figure 8 и ускоренный откат nextIndex в AppendEntries через ConflictTerm и ConflictIndex"
 alt = "Схема журналов лидера и подписчика в Raft с откатом конфликтов и правилом коммита Figure 8"
-author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
 license = "own"
-source = "book/tools/generate_diagrams.py"
 invert_dark = true
 
 ["raft-readindex-and-snapshots.svg"]
 # Техническая схема урока
 caption = "Два механизма production-кластера Raft: подтверждение лидера через ReadIndex и усечение префикса журнала через CompactSnapshot"
 alt = "Схема работы Linearizable ReadIndex и компактизации журнала через Snapshot и InstallSnapshot"
-author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
 license = "own"
-source = "book/tools/generate_diagrams.py"
 invert_dark = true
 
 ["distributed-locks-fencing-tokens.svg"]
 # Техническая схема урока
 caption = "Гонка при паузе процесса-держателя блокировки и отсечение просроченной записи хранилищем по Fencing Token"
 alt = "Таймлайн срыва блокировки по TTL из-за паузы GC и защита через Fencing Tokens"
-author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
 license = "own"
-source = "book/tools/generate_diagrams.py"
 invert_dark = true

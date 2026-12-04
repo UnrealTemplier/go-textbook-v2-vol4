@@ -1561,9 +1561,8 @@ def main() -> int:
         entry = {
             "caption": item["caption"],
             "alt": item["alt"],
-            "author": "go-textbook-v2 (собственная схема, стиль инженерного чертежа)",
+            "author": "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)",
             "license": "own",
-            "source": "book/tools/generate_diagrams.py",
             "invert_dark": True,
         }
         block = credits_block(item["filename"], entry, ["Техническая схема урока"])

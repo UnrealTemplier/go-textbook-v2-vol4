@@ -2,43 +2,38 @@
 # MOD 08: обложка раздела
 caption = "Инженерная карта Модуля 8: от надёжных алертов и отладки Go в Kubernetes до Blameless Postmortem (v0.7.1-alerts)"
 alt = "Инженерный чертёж Модуля 8: AsyncLogHandler, Multi-window Burn Rate, GOMEMLIMIT и automemlimit, kubectl debug и Postmortem"
-author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
 license = "own"
-source = "book/tools/generate_covers.py"
 invert_dark = true
 
 ["async-slog-drain-and-panic.svg"]
 # Техническая схема урока
 caption = "Архитектура AsyncLogHandler с queuedLog{handler, rec}, гарантированным сбросом батча и PanicRecoveryMiddleware"
 alt = "Схема работы AsyncLogHandler с сохранением WithAttrs, дренажем буфера и перехватом паник в slog"
-author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
 license = "own"
-source = "book/tools/generate_diagrams.py"
 invert_dark = true
 
 ["alert-multiwindow-gc-bounds.svg"]
 # Техническая схема урока
 caption = "Сочетание короткого и длинного окна в Multi-window Burn Rate и физическая шкала метрики пауз GC (alerts.yml)"
 alt = "Схема логики Multi-window Burn Rate алертов и диапазона значений метрики GC пауз"
-author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
 license = "own"
-source = "book/tools/generate_diagrams.py"
 invert_dark = true
 
 ["k8s-cgroups-gomemlimit-oom.svg"]
 # Техническая схема урока
 caption = "Поведение сборщика мусора Go 1.24 под жёстким лимитом cgroup v2: удвоение кучи по GOGC=100 против мягкого потолка GOMEMLIMIT"
 alt = "График роста кучи Go под GOGC=100 до OOMKilled 137 и стабилизации при заданном GOMEMLIMIT"
-author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
 license = "own"
-source = "book/tools/generate_diagrams.py"
 invert_dark = true
 
 ["production-triage-kubectl-debug.svg"]
 # Техническая схема урока
 caption = "Диагностика защищённого distroless-пода в Kubernetes через эфемерный контейнер kubectl debug и флаг --previous"
 alt = "Схема отладки distroless-пода через kubectl debug с общим PID namespace и kubectl logs --previous"
-author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
 license = "own"
-source = "book/tools/generate_diagrams.py"
 invert_dark = true

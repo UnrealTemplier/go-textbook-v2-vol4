@@ -2,43 +2,38 @@
 # MOD 09: обложка раздела
 caption = "Инженерная карта Модуля 9: среда исполнения Go в ядре Linux, L7-прокси Nginx/Envoy и безопасные контейнеры (deploy/docker/, nginx/)"
 alt = "Инженерный чертёж Модуля 9: ядро Linux и сигналы, Nginx/Envoy, OverlayFS, Multi-stage Docker с distroless и Delve"
-author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
 license = "own"
-source = "book/tools/generate_covers.py"
 invert_dark = true
 
 ["linux-signals-gsignal-sigdfl.svg"]
 # Техническая схема урока
 caption = "Путь доставки сигнала от ядра Linux к псевдо-дескриптору gsignal на sigaltstack и сброс в SIG_DFL при отсутствии signal.Notify"
 alt = "Схема доставки сигналов POSIX в рантайм Go через sigaltstack, gsignal и SIG_DFL"
-author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
 license = "own"
-source = "book/tools/generate_diagrams.py"
 invert_dark = true
 
 ["netpoller-epoll-vs-hchan.svg"]
 # Техническая схема урока
 caption = "Разделение путей ожидания в Go: сетевые сокеты через epoll/netpoller, каналы через чистую память hchan и диск через handoffp"
 alt = "Схема работы Netpoller epoll для сокетов, структуры hchan для каналов и потоков ОС при дисковом вводе-выводе"
-author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
 license = "own"
-source = "book/tools/generate_diagrams.py"
 invert_dark = true
 
 ["nginx-master-worker-reuseport.svg"]
 # Техническая схема урока
 caption = "Архитектура Nginx (project/deploy/nginx/raftkv.conf) и канонический ReverseProxy на Go через Rewrite вместо Director"
 alt = "Схема процессов Nginx с SO_REUSEPORT и проксированием к кластеру RaftKV"
-author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
 license = "own"
-source = "book/tools/generate_diagrams.py"
 invert_dark = true
 
 ["docker-multistage-pie-delve.svg"]
 # Техническая схема урока
 caption = "Трёхэтапный Dockerfile: сборка с -buildmode=pie и сохранением pclntab, минимальный runtime distroless и debug-образ с dlv"
 alt = "Схема многоэтапной сборки Docker-образов Go для продакшена (distroless) и отладки (Delve)"
-author = "go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
 license = "own"
-source = "book/tools/generate_diagrams.py"
 invert_dark = true
