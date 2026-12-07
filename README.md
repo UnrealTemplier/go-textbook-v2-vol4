@@ -2,7 +2,7 @@
 
 > CAP/PACELC, Raft (Pre-Vote, Log Compaction & Snapshots) и Paxos, кворумы и отказоустойчивость, AppSec и криптография Go 1.24 (`os.Root`, `crypto/ecdh`, mTLS SPIFFE), Observability (Prometheus, OpenTelemetry, `slog`), Linux HighLoad, Nginx, Envoy, Docker и Kubernetes (`StatefulSet`, `Gateway API`, `Cilium eBPF`).
 
-* **Версия:** `0.9.0`
+* **Версия:** `0.9.0` (контент, сквозной проект и иллюстрации собраны и проверены; впереди Фактчек v5 → `1.0.0`)
 * **Серия:** `go-textbook-v2` (Том 4 из 7)
 * **Входные требования:** Пройдены Тома 1–3 (Go, базы данных, промышленный бэкенд, архитектура и брокеры).
 * **Целевая версия Go:** `Go 1.22–1.24` (`go 1.24` в `project/go.mod`)
@@ -46,7 +46,8 @@ cd project && go vet ./... && go test -race -count=1 ./...
 python3 -m pip install -r requirements.txt
 python3 book/tools/check_style_vol4.py sources
 python3 -m engine.build --all --strict
-python3 -m engine.audit --strict --katex-runtime
+python3 -m engine.audit --strict --katex-runtime       # локально (нужен Firefox)
+python3 -m engine.audit --strict --no-mermaid-runtime  # базовый аудит (как в CI)
 ```
 
 Открыть локально: `xdg-open dist/index.html`.
